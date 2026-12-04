@@ -647,7 +647,8 @@ def _fetch_rows(connection: "duckdb.DuckDBPyConnection", sql: str) -> list[dict[
 
 
 def _execute_count(connection: "duckdb.DuckDBPyConnection", sql: str) -> int:
-    return connection.sql(f"SELECT COUNT(*) FROM ({sql})").fetchone()[0]
+    # fetchall, not fetchone: DuckDB 2.0 relations have no fetchone().
+    return connection.sql(f"SELECT COUNT(*) FROM ({sql})").fetchall()[0][0]
 
 
 def _resolve_entry_for_request(base: str, grid_id: str, payload: Mapping[str, Any] | None = None):
